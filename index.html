@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quake · Field Station 32</title>
+<style>
+:root{color-scheme:dark;font:1rem system-ui;background:#141713;color:#e6e2d6}body{max-width:56rem;margin:2rem auto;padding:0 1rem}h1{font-size:1.65rem}button,select,input{font:inherit}button,select{padding:.4rem}form{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}#viewport{position:relative;width:min(100%,800px);margin:1rem 0}#display{display:block;width:100%;aspect-ratio:4/3;height:auto;image-rendering:pixelated;background:#080908;}#input{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:crosshair}
+</style>
+<body>
+<h1>Quake · Field Station 32</h1>
+<form><label>Quake data <input type="file" multiple accept=".pak" required></label>
+<select aria-label="Starting map"><option value="start">Introduction</option><option value="e1m1">The Slipgate Complex</option></select>
+<button>Play</button></form>
+<p id="status" role="status">Choose id1/pak0.pak. Include pak1.pak for the registered game.</p>
+<div id="viewport"><canvas id="display" tabindex="0" width="320" height="240" aria-label="Quake display"></canvas>
+<canvas id="input" tabindex="0" width="320" height="200"></canvas></div>
+<p>WASD moves. Q and R or the arrow keys turn. E reaches nearby switches. Left click or Ctrl fires, right click moves forward, and Space jumps. Click the display to capture the mouse. Esc opens the menu.</p>
+<p>Hold Tab or View on a standard controller to see level stats. The sticks move and aim, the right trigger fires, and the shoulder buttons cycle weapons.</p>
+<script src="devices.js"></script><script src="player.js"></script>
+</body>
+</html>
