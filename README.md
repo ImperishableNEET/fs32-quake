@@ -8,6 +8,8 @@ WASD moves. Q and R turn left and right. The left and right arrows also turn. Pa
 
 Press E while facing a nearby hand-operated button or a touchable door. The local port traces from the player's eyes and invokes the brush's original touch handler. Keys, floorplates, remote triggers and shootable switches retain Quake's original rules.
 
+Quake blood impacts and flying gibs shed extra droplets. Droplets can strike static level geometry and leave directional stains on walls, floors, and ceilings. Floor impacts spread into pools. Narrow runs travel down walls and feed pools when they reach a solid floor or ledge. Overlapping droplets fill in the edges of a stain on the same level face. The software renderer shades each affected texel once using the underlying lit texture. Enter `fs32_blood 0` for the stock particles, or `fs32_blood 1` to restore the enhanced effects.
+
 ## Implementation
 
 The original WinQuake BSP, span renderer, QuakeC interpreter, physics, menus and weapon logic run as host WebAssembly through Gregory Maynard-Hoare's Qwasm SDL2 port. The video driver passes its original 320 × 200 byte framebuffer and 768-byte current RGB palette directly to the shared FS32 FieldDevices indexed display. The display expands to 320 × 240 for 4:3 presentation. SDL handles host keyboard, mouse and sound. Qwasm uses IndexedDB for save storage, whose persistence depends on the browser and origin. This launcher uses the FS32 video device directly and does not boot cartridge firmware or run game logic on a guest CPU.

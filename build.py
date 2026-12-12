@@ -79,6 +79,23 @@ def build(source, emcc):
             shutil.unpack_archive(archive, root)
         game = root / "WinQuake"
         patch_acoustics(game)
+        particles = game / "r_part.c"
+        code = particles.read_text()
+        for anchor, addition in (
+            ("void R_InitParticles (void)", '#include "fs32_blood.inc"\n\nvoid R_InitParticles (void)'),
+            ('i = COM_CheckParm ("-particles");', 'Cvar_RegisterVariable(&fs32_blood);\n\tCmd_AddCommand("fs32_bloodstats", BloodStats);\n\ti = COM_CheckParm ("-particles");'),
+            ("void R_ClearParticles (void)\n{", "void R_ClearParticles (void)\n{\n\tBloodClear();"),
+            ("R_RunParticleEffect (org, dir, color, count);", "if (color == 73 && count != 1024) BloodHit(org,dir,4+(count>32 ? 16 : count/2));\n\tR_RunParticleEffect (org, dir, color, count);"),
+            ("while (len > 0)", "if ((type == 2 || type == 4) && len > 1) BloodHit(start,vec,type==2 ? 2 : 1);\n\twhile (len > 0)"),
+            ("VectorCopy (vpn, r_ppn);", "VectorCopy (vpn, r_ppn);\n\tBloodFrame();"),
+        ):
+            if code.count(anchor) != 1:
+                raise ValueError(anchor)
+            code = code.replace(anchor, addition)
+        particles.write_text(code)
+        shutil.copyfile(HERE / "blood.c", game / "fs32_blood.inc")
+        cache = game / "d_surf.c"
+        cache.write_text(cache.read_text().replace("R_DrawSurface ();", "R_DrawSurface ();\n\textern void FS32_BloodSurface(void);\n\tFS32_BloodSurface();"))
         host = game / "host_cmd.c"
         host_code = host.read_text()
         init = host_code.index("void Host_InitCommands (void)")
