@@ -7,9 +7,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def portable():
-    page = (HERE / "index.html").read_text()
+    page = (HERE / "index.html").read_text(encoding="utf-8")
     device = (HERE / "devices.js").read_text(encoding="utf-8")
-    player = (HERE / "player.js").read_text()
+    player = (HERE / "player.js").read_text(encoding="utf-8")
     engine = b64encode((HERE / "quake.js").read_bytes()).decode("ascii")
     wasm = b64encode((HERE / "quake.wasm").read_bytes()).decode("ascii")
     player = player.replace("canvas: inputSurface,", f'wasmBinary: Uint8Array.from(atob("{wasm}"), c => c.charCodeAt(0)),\n      canvas: inputSurface,')

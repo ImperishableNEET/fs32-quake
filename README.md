@@ -1,6 +1,8 @@
 # Quake for Field Station 32
 
-Open **FS32 Quake.html** in Firefox, choose the original DOS Quake `id1/pak0.pak`, select Introduction or The Slipgate Complex, then press Play. Include the original `pak1.pak` alongside `pak0.pak` for registered content. The launcher runs from disk and reads selected files into browser memory. The game data remains external. Refresh to change the starting map.
+On Windows, extract **FS32-Quake-Shareware-Windows.zip** and run **Play Quake Shareware.cmd**. Quake 1.06 shareware is selected automatically. The first run downloads and verifies id's original complete shareware archive from [Gamers.org](https://www.gamers.org/pub/idgames/idstuff/quake/quake106.zip). The launcher caches that archive locally. If you have the original `quake106.zip` already, place it in the launcher's `support` folder for offline setup. Select a starting map, then press **Play**.
+
+To use your own Quake data, open **FS32 Quake.html** in Firefox, choose the original DOS Quake `id1/pak0.pak`, select Introduction or The Slipgate Complex, then press Play. Include the original `pak1.pak` alongside `pak0.pak` for registered content. The launcher runs from disk and reads selected files into browser memory. The game data remains external. Refresh to change the starting map.
 
 WASD moves. Q and R turn left and right. The left and right arrows also turn. Page Down looks up, Z and Delete look down, and End recenters. Left click or Ctrl fires, right click moves forward, Space jumps, and Esc opens the menu. Click the display to capture the mouse. Quake's console is available on the backtick key.
 
